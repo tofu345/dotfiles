@@ -19,14 +19,18 @@ fi
 xset s 1200 5 \
      dpms 1210 1210 1210 \
      r rate 250 25
-xss-lock -n ~/builds/xss-lock-dim-screen2.sh -- slock &
+xss-lock -n ~/builds/xss-lock-dim-screen2.sh --ignore-sleep -- slock &
 xwallpaper --zoom ~/Pictures/Wallpapers/wallhaven-christ.png &
 gammastep -O 3000
-
+artix-pipewire-launcher &
 dunst &
-dwmblocks &
-/usr/libexec/polkit-mate-authentication-agent-1 &
+picom &
+(sleep 2 && dwmblocks) & # hacky, avoid defunct if sb-vol runs before wireplumber
+/usr/lib/mate-polkit/polkit-mate-authentication-agent-1 &
 playerctld &
 sb-upd-mpris &
+
+# https://wiki.archlinux.org/title/AppArmor#Get_desktop_notification_on_DENIED_actions
+aa-notify -p -s 1 -w 60 -f /var/log/audit/audit.log
 
 exec dwm

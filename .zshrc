@@ -87,6 +87,8 @@ alias tree="tree -C"
 alias diff="diff --color=auto"
 alias hist="history -dD"
 alias celar="clear; echo 'celar? cant spell clear? skill issue'"
+alias start-ssh-agent="source ~/dotfiles/start-ssh-agent";
+alias stop-ssh-agent='eval "$(ssh-agent -k)"';
 
 #--------#
 # prompt #
@@ -135,7 +137,7 @@ add-zsh-hook precmd  _timer_precmd
 #---------#
 
 source <(fzf --zsh)
-source /usr/share/zsh/site-functions/zsh-syntax-highlighting.zsh
+source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 # https://github.com/olets/zsh-window-title
 ZSH_WINDOW_TITLE_COMMAND_PREFIXES=(doas man)
 ZSH_WINDOW_TITLE_DIRECTORY_DEPTH=3
@@ -161,8 +163,9 @@ export GOPATH=$HOME/go
 
 typeset -U path # do not add anything to $path if it's there already
 path=(
-    $path
     $HOME/.local/bin
+    $path
     $GOPATH/bin
-    $HOME/.npm-global/bin
+    $HOME/.cargo/bin
+    #$HOME/.npm-global/bin
 )

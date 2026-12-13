@@ -2,11 +2,11 @@
 set -e
 
 files=(
+    #bin/low-batt-hibernate              /usr/local/bin
     .vimrc                              ~
     .xinitrc                            ~
     .zshrc                              ~
     alacritty                           ~/.config
-    # bin/low-batt-hibernate              /usr/local/bin
     configs/20-intel.conf               /etc/X11/xorg.conf.d
     configs/30-libinput-overrides.conf  /etc/X11/xorg.conf.d
     configs/99-arduino.rules            /etc/udev/rules.d
@@ -17,6 +17,8 @@ files=(
     picom.conf                          ~/.config
     rofi                                ~/.config
     tmux/.tmux.conf                     ~
+    # try https://www.reddit.com/r/zsh/comments/12pgp4k/where_can_zsh_completion_files_be_placed_within/
+    zsh-completions/_sv                 /usr/share/zsh/site-functions 
 )
 dir=$(dirname $(realpath $0))
 
@@ -32,17 +34,20 @@ for (( i = 0 ; i < ${#files[@]} ; i += 2 )); do
         echo -e "$RED$dir/$file does not exist$NC"
         continue
     fi
+    if [[ ! -e "${files[$i+1]}" ]]; then
+        echo -e "$RED$dest does not exist$NC"
+        continue
+    fi
 
     dest="${files[$i+1]}/$(basename "$file")"
-    echo -ne "$file <- $dest "
 
     if [[ -L "$dest" ]]; then
-        echo -e "${GREEN}exists$NC"
+        echo -e "$file ${GREEN}symlink exists$NC"
     elif [[ -e "$dest" ]]; then
-        echo -e "${RED}! regular file exists$NC"
+        echo -e "$dest ${RED}! regular file exists$NC"
     else
         ln -s "$dir/$file" "$dest" || doas ln -s "$dir/$file" "$dest"
-        echo -e "${GREEN}ok$NC"
+        echo -e "$file <- $dest ${GREEN}ok$NC"
     fi
 done
 

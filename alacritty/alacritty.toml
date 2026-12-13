@@ -1,6 +1,7 @@
 [general]
 import = [
-    "./themes/kanso_ink.toml"
+    # "./themes/kanso_ink.toml"
+    "./themes/kanso_mist.toml"
     # "./themes/olive-crt-dark.toml"
 ]
 
