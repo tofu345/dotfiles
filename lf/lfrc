@@ -8,10 +8,9 @@ set relativenumber
 set scrolloff 1
 set truncatechar '…'
 
-# # https://github.com/gokcehan/lf/wiki/Integrations#eza
-# set rulerfile ~/.config/lf/ruler
-# cmd on-init   &{{ lf -remote "send $id set user_statfmt \"$(eza -ldg --color=always "$f" | sed 's/\\/\\\\/g;s/"/\\"/g')\"" }}
-# cmd on-select &{{ lf -remote "send $id set user_statfmt \"$(eza -ldg --color=always "$f" | sed 's/\\/\\\\/g;s/"/\\"/g')\"" }}
+nmap v visual
+vmap v visual-accept
+nmap V invert
 
 nmap <c-h> set hidden!
 cmap <c-m> cmd-enter

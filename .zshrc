@@ -26,12 +26,6 @@ bindkey '^W' my-backward-kill-word
 
 zmodload zsh/complist
 
-# move around completion menu with ^h, ^j, ^k, ^l
-# hjkl does not work with 'history-incremental-search-forward'
-bindkey -M menuselect '^h' vi-backward-char
-bindkey -M menuselect '^k' vi-up-line-or-history
-bindkey -M menuselect '^j' vi-down-line-or-history
-bindkey -M menuselect '^l' vi-forward-char
 # search completions
 bindkey -M menuselect '/' history-incremental-search-forward
 

@@ -1,7 +1,11 @@
 #!/bin/sh
 
 exec >& $HOME/.wm.log
-export PATH="$PATH:$HOME/.local/bin"
+
+PATH="$PATH:$HOME/.local/bin"
+PATH="$PATH:$HOME/.cargo/bin"
+export PATH
+
 export GTK_THEME=Adwaita:dark
 export NO_AT_BRIDGE=1 # disable at-spi-bus-launcher https://bbs.archlinux.org/viewtopic.php?id=237697
 
@@ -19,13 +23,13 @@ fi
 xset s 1200 5 \
      dpms 1210 1210 1210 \
      r rate 250 25
-xss-lock -n ~/builds/xss-lock-dim-screen2.sh --ignore-sleep -- slock &
-xwallpaper --zoom ~/Pictures/Wallpapers/wallhaven-christ.png &
+xss-lock -n ~/builds/xss-lock-dim-screen2.sh -- slock &
+xwallpaper --zoom ~/Pictures/Wallpapers/wallhaven-1qkzd9_1920x1080.png --daemon &
 gammastep -O 3000
 artix-pipewire-launcher &
 dunst &
 picom &
-(sleep 2 && dwmblocks) & # hacky, avoid defunct if sb-vol runs before wireplumber
+(sleep 2 && dwmblocks) & # hacky, avoid defuncts if sb-vol runs before wireplumber
 /usr/lib/mate-polkit/polkit-mate-authentication-agent-1 &
 playerctld &
 sb-upd-mpris &

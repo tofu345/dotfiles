@@ -2,23 +2,26 @@
 set -e
 
 files=(
-    #bin/low-batt-hibernate              /usr/local/bin
+    #bin/lockscreen                      /etc/elogind/system-sleep
     .vimrc                              ~
     .xinitrc                            ~
     .zshrc                              ~
     alacritty                           ~/.config
+    bin/low-batt-hibernate              /usr/local/bin
     configs/20-intel.conf               /etc/X11/xorg.conf.d
     configs/30-libinput-overrides.conf  /etc/X11/xorg.conf.d
     configs/99-arduino.rules            /etc/udev/rules.d
     configs/99-battery.rules            /etc/udev/rules.d
+    configs/tlp.conf                    /etc
     dunst                               ~/.config
     lazygit                             ~/.config
     lf                                  ~/.config
     picom.conf                          ~/.config
     rofi                                ~/.config
     tmux/.tmux.conf                     ~
+    zathura                             ~/.config
     # try https://www.reddit.com/r/zsh/comments/12pgp4k/where_can_zsh_completion_files_be_placed_within/
-    zsh-completions/_sv                 /usr/share/zsh/site-functions 
+    zsh-completions/_sv                 /usr/share/zsh/site-functions
 )
 dir=$(dirname $(realpath $0))
 
@@ -46,7 +49,10 @@ for (( i = 0 ; i < ${#files[@]} ; i += 2 )); do
     elif [[ -e "$dest" ]]; then
         echo -e "$dest ${RED}! regular file exists$NC"
     else
-        ln -s "$dir/$file" "$dest" || doas ln -s "$dir/$file" "$dest"
+        ! ln -s "$dir/$file" "$dest" >&/dev/null && {
+            echo -e "${RED}!$NC could not create symbolic link for '${files[$i]}'"
+            doas ln -s "$dir/$file" "$dest"
+        }
         echo -e "$file <- $dest ${GREEN}ok$NC"
     fi
 done

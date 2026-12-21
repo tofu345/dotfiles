@@ -1,0 +1,14 @@
+#!/bin/sh
+
+PATH=/usr/bin
+
+case "$1" in
+	pre)
+		case "$2" in
+			hibernate)
+				;;
+				# runuser -u tofs -- env DISPLAY=:0 xset dpms force off;;
+			*)
+				runuser -u tofs -- env DISPLAY=:0 /usr/local/bin/slock &;;
+		esac
+esac
