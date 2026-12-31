@@ -3,7 +3,7 @@
 exec >& $HOME/.wm.log
 
 PATH="$PATH:$HOME/.local/bin"
-PATH="$PATH:$HOME/.cargo/bin"
+PATH="$PATH:$HOME/.cargo/bin" # wiremix
 export PATH
 
 export GTK_THEME=Adwaita:dark
@@ -19,18 +19,19 @@ if [ -d /etc/X11/xinit/xinitrc.d ]; then
     done
     unset f
 fi
+# restart to connect to the new dbus-daemon
+sv restart ~/.services/{pipewire,pipewire-pulse,wireplumber}
 
 xset s 1200 5 \
      dpms 1210 1210 1210 \
      r rate 250 25
 xss-lock -n ~/builds/xss-lock-dim-screen2.sh -- slock &
-xwallpaper --zoom ~/Pictures/Wallpapers/wallhaven-1qkzd9_1920x1080.png --daemon &
+xwallpaper --zoom ~/Pictures/Wallpapers/wallhaven-zp3g6v_1920x1080.png --daemon &
 gammastep -O 3000
-artix-pipewire-launcher &
 dunst &
 picom &
-(sleep 2 && dwmblocks) & # hacky, avoid defuncts if sb-vol runs before wireplumber
 /usr/lib/mate-polkit/polkit-mate-authentication-agent-1 &
+(sv check ~/.services/wireplumber && dwmblocks) &
 playerctld &
 sb-upd-mpris &
 

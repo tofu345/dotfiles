@@ -1,0 +1,14 @@
+#!/bin/sh
+# https://wiki.artixlinux.org/Main/Elogind
+# Lock before suspend integration with elogind
+
+username=tofs
+userhome=/home/$username
+export XAUTHORITY="$userhome/.Xauthority"
+export DISPLAY=":0.0"
+case "$1" in
+    post)
+        case "$2" in
+            hibernate) pkill slock;;
+        esac;;
+esac

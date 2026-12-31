@@ -1,6 +1,9 @@
 #!/bin/sh
-PATH="/usr/bin:$PATH"
-runuser -u tofs -- notify-send -u critical "Battery Low, Hibernating in 5 seconds"
+
+user=tofs
+PATH="/usr/bin"
+
+runuser -u $user -- notify-send -u critical "Battery Low, Hibernating in 5 seconds"
 sleep 5
-runuser -u tofs -- notify-send -u critical "Hibernating..."
+runuser -u $user -- notify-send -u critical "Hibernating..."
 loginctl hibernate

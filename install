@@ -2,7 +2,7 @@
 set -e
 
 files=(
-    #bin/lockscreen                      /etc/elogind/system-sleep
+    bin/unlockscreen-post-hibernate     /etc/elogind/system-sleep
     .vimrc                              ~
     .xinitrc                            ~
     .zshrc                              ~

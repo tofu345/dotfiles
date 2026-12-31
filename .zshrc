@@ -161,5 +161,5 @@ path=(
     $path
     $GOPATH/bin
     $HOME/.cargo/bin
-    #$HOME/.npm-global/bin
+    $HOME/.npm-global/bin
 )
